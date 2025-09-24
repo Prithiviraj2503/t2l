@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - T2L Projects</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: rgb(62, 141, 219);
+            --primary-light: rgba(62, 141, 219, 0.1);
+            --primary-medium: rgba(62, 141, 219, 0.8);
+            --primary-dark: rgb(45, 110, 180);
+            --secondary-color: rgb(255, 255, 255);
+            --accent-color: rgb(255, 107, 107);
+            --success-color: rgb(46, 204, 113);
+            --warning-color: rgb(241, 196, 15);
+            --light-bg: rgba(248, 249, 250, 0.95);
+            --dark-text: rgb(33, 37, 41);
+            --gradient-bg: linear-gradient(135deg, rgba(62, 141, 219, 0.95) 0%, rgba(45, 110, 180, 0.95) 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: rgb(255 255 255 / 80%) !important;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Modern Navigation */
+        .navbar {
+            background: rgba(62, 141, 219, 0.95) !important;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand img {
+            height: 35px;
+            width: 35px;
+            border-radius: 50%;
+            margin-right: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand:hover img {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9) !important;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem !important;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-1px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Main Container with Glass Effect */
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            margin: 10px auto;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Project Header - Compact */
+        .project-header {
+            background: var(--gradient-bg);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .project-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            animation: fadeInUp 1s ease 0.2s both;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-domain {
+            font-size: 1rem;
+            opacity: 0.95;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            display: inline-block;
+            border: 1px solid var(--glass-border);
+            animation: fadeInUp 1s ease 0.4s both;
+            transition: all 0.3s ease;
+        }
+
+        .project-domain:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content Section - Compact */
+        .content-section {
+            padding: 1.5rem 1.2rem;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            animation: fadeInLeft 0.8s ease both;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+            animation: expandWidth 0.8s ease 0.3s both;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 40px; }
+        }
+
+        /* Video Container - Compact */
+        .video-container {
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%;
+            margin: 1rem 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            animation: fadeInScale 1s ease 0.6s both;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Abstract Section - Compact */
+        .abstract-section {
+            background: var(--primary-light);
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            border-left: 3px solid var(--primary-color);
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .abstract-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--dark-text);
+            font-weight: 400;
+        }
+
+        /* Technology Badges - Compact */
+        .tech-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            margin: 0.2rem;
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease both;
+            box-shadow: 0 2px 8px rgba(62, 141, 219, 0.3);
+        }
+
+        .tech-badge:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 15px rgba(62, 141, 219, 0.4);
+        }
+
+        /* Feature Lists - Compact */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            animation: fadeInLeft 0.8s ease both;
+        }
+
+        .feature-list li:hover {
+            background: var(--primary-light);
+            padding-left: 0.8rem;
+            border-radius: 6px;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: var(--success-color);
+            font-weight: bold;
+            margin-right: 0.6rem;
+            font-size: 1rem;
+        }
+
+        /* Pricing Card - Compact */
+        .pricing-card {
+            background: linear-gradient(135deg, var(--success-color), #2ecc71);
+            color: white;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 1.2s both;
+            box-shadow: 0 15px 30px rgba(46, 204, 113, 0.3);
+        }
+
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 6px 20px rgba(62, 141, 219, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(62, 141, 219, 0.6);
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+            border-radius: 6px;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-text {
+            height: 0.8rem;
+            margin: 0.3rem 0;
+            border-radius: 3px;
+        }
+
+        .skeleton-title {
+            height: 1.5rem;
+            margin: 0.8rem 0;
+            border-radius: 3px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .project-title {
+                font-size: 1.8rem;
+            }
+            
+            .content-section {
+                padding: 1rem 0.8rem;
+            }
+            
+            .project-header {
+                padding: 1.5rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.2rem;
+            }
+
+            .price {
+                font-size: 2rem;
+            }
+
+            .pricing-card {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Modern Cards - Compact */
+        .modern-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin: 1rem 0;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.8s ease both;
+        }
+
+        .modern-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Compact Row Spacing */
+        .row {
+            margin-bottom: 0.5rem;
+        }
+
+        .row.mt-4 {
+            margin-top: 1rem !important;
+        }
+
+        .row.mt-2 {
+            margin-top: 0.5rem !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="../assets/images/channels4_profile.jpg" alt="T2L Logo">
+                T2L Projects
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container" style="margin-top: 80px;">
+        <div class="main-container">
+            <!-- Project Header -->
+            <div class="project-header">
+                <div id="project-title-skeleton" class="skeleton skeleton-title"></div>
+                <div id="project-title" style="display: none;">
+                    <h1 class="project-title"></h1>
+                    <div class="project-domain"></div>
+                </div>
+            </div>
+
+            <!-- Project Content -->
+            <div class="content-section">
+                <!-- YouTube Video - At the top -->
+                <div class="row">
+                    <div class="col-12">
+                        <h3 class="section-title">Project Demo</h3>
+                        <div id="video-skeleton" class="skeleton" style="height: 250px; border-radius: 12px;"></div>
+                        <div id="video-container" class="video-container" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <!-- Abstract Section -->
+                <div class="row mt-2">
+                    <div class="col-12">
+                        <div class="abstract-section">
+                            <h3 class="section-title">Abstract</h3>
+                            <div id="abstract-skeleton" class="skeleton">
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text" style="width: 60%;"></div>
+                            </div>
+                            <div id="abstract" style="display: none;">
+                                <p class="abstract-text"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Existing vs Proposed System -->
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <div class="modern-card">
+                            <h3 class="section-title">Existing System</h3>
+                            <div id="existing-skeleton" class="skeleton">
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text" style="width: 80%;"></div>
+                            </div>
+                            <div id="existing" style="display: none;">
+                                <p></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="modern-card">
+                            <h3 class="section-title">Proposed System</h3>
+                            <div id="proposed-skeleton" class="skeleton">
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text" style="width: 70%;"></div>
+                            </div>
+                            <div id="proposed" style="display: none;">
+                                <p></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technology Used -->
+                <div class="row mt-2">
+                    <div class="col-12">
+                        <div class="modern-card">
+                            <h3 class="section-title">Technology Used</h3>
+                            <div id="tech-skeleton" class="skeleton">
+                                <div class="skeleton-text" style="width: 30%; height: 1.5rem; margin: 0.3rem;"></div>
+                                <div class="skeleton-text" style="width: 25%; height: 1.5rem; margin: 0.3rem;"></div>
+                                <div class="skeleton-text" style="width: 35%; height: 1.5rem; margin: 0.3rem;"></div>
+                            </div>
+                            <div id="technology" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <div class="modern-card">
+                            <h3 class="section-title">Key Features</h3>
+                            <div id="features-skeleton" class="skeleton">
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text" style="width: 60%;"></div>
+                            </div>
+                            <div id="features" style="display: none;">
+                                <ul class="feature-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="modern-card">
+                            <h3 class="section-title">What's Included</h3>
+                            <div id="includes-skeleton" class="skeleton">
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text"></div>
+                                <div class="skeleton-text" style="width: 70%;"></div>
+                            </div>
+                            <div id="includes" style="display: none;">
+                                <ul class="feature-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pricing -->
+                <div class="row mt-2">
+                    <div class="col-12">
+                        <div class="pricing-card">
+                            <h3>Get This Project Now!</h3>
+                            <div id="price-skeleton" class="skeleton skeleton-title" style="width: 150px; margin: 0.8rem auto;"></div>
+                            <div id="pricing" style="display: none;">
+                                <div class="price"></div>
+                                <p>Delivery Time: <span id="delivery-time"></span></p>
+                                <button class="btn btn-primary btn-lg">
+                                    <i class="fas fa-shopping-cart"></i> Buy Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Get project ID from URL parameter
+            const urlParams = new URLSearchParams(window.location.search);
+            const projectId = urlParams.get('project_id') || 'PR001';
+            
+            // Load project data
+            loadProjectData(projectId);
+            
+            // Add scroll animations
+            addScrollAnimations();
+        });
+
+        function loadProjectData(projectId) {
+            // Show skeleton loading
+            showSkeleton();
+            
+            // Simulate loading delay for better UX
+            setTimeout(() => {
+                fetch('../data/projects.json')
+                    .then(response => response.json())
+                    .then(data => {
+                        const project = data.projects[projectId];
+                        if (project) {
+                            populateProjectData(project);
+                        } else {
+                            showError('Project not found');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error loading project data:', error);
+                        showError('Failed to load project data');
+                    });
+            }, 1200);
+        }
+
+        function showSkeleton() {
+            // Skeleton is already visible by default
+        }
+
+        function hideSkeleton() {
+            $('.skeleton').hide();
+            $('[id$="-skeleton"]').hide();
+        }
+
+        function populateProjectData(project) {
+            // Hide skeleton and show content
+            hideSkeleton();
+            
+            // Populate header
+            $('#project-title h1').text(project.name);
+            $('.project-domain').text(project.domain);
+            $('#project-title').show();
+            
+            // Populate abstract
+            $('#abstract p').text(project.abstract);
+            $('#abstract').show();
+            
+            // Populate existing system
+            $('#existing p').text(project.existing_system);
+            $('#existing').show();
+            
+            // Populate proposed system
+            $('#proposed p').text(project.proposed_system);
+            $('#proposed').show();
+            
+            // Populate technology
+            const techContainer = $('#technology');
+            project.technology_used.forEach((tech, index) => {
+                setTimeout(() => {
+                    techContainer.append(`<span class="tech-badge" style="animation-delay: ${index * 0.08}s">${tech}</span>`);
+                }, index * 80);
+            });
+            $('#technology').show();
+            
+            // Populate features
+            const featuresList = $('#features ul');
+            project.features.forEach((feature, index) => {
+                setTimeout(() => {
+                    featuresList.append(`<li style="animation-delay: ${index * 0.08}s">${feature}</li>`);
+                }, index * 80);
+            });
+            $('#features').show();
+            
+            // Populate includes
+            const includesList = $('#includes ul');
+            project.includes.forEach((item, index) => {
+                setTimeout(() => {
+                    includesList.append(`<li style="animation-delay: ${index * 0.08}s">${item}</li>`);
+                }, index * 80);
+            });
+            $('#includes').show();
+            
+            // Populate video
+            const videoContainer = $('#video-container');
+            videoContainer.html(`<iframe src="${project.youtube_video}" frameborder="0" allowfullscreen></iframe>`);
+            $('#video-container').show();
+            
+            // Populate pricing
+            $('.price').text(project.price);
+            $('#delivery-time').text(project.delivery_time);
+            $('#pricing').show();
+        }
+
+        function showError(message) {
+            hideSkeleton();
+            $('.main-container').html(`
+                <div class="text-center p-4">
+                    <i class="fas fa-exclamation-triangle fa-2x text-warning mb-2"></i>
+                    <h3>Oops! Something went wrong</h3>
+                    <p>${message}</p>
+                    <button class="btn btn-primary" onclick="location.reload()">Try Again</button>
+                </div>
+            `);
+        }
+
+        function addScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -30px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            // Add fade-in class to elements
+            $('.modern-card, .section-title, .abstract-section').each(function() {
+                $(this).addClass('fade-in');
+                observer.observe(this);
+            });
+        }
+    </script>
+</body>
+</html>

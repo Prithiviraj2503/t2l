@@ -1,0 +1,41 @@
+{
+  "projects": {
+    "PR001": {
+      "id": "PR001",
+      "name": "Smart Agriculture Monitoring System",
+      "domain": "IoT & Agriculture",
+      "abstract": "An innovative IoT-based system that monitors soil moisture, temperature, and humidity in real-time to optimize crop yield and reduce water wastage. The system uses sensors, microcontrollers, and a web dashboard to provide farmers with actionable insights for better agricultural practices.",
+      "existing_system": "Traditional farming relies on manual observation and experience-based decisions. Farmers often over-water or under-water crops, leading to poor yield and resource wastage. There's no real-time monitoring of soil conditions, making it difficult to optimize irrigation schedules.",
+      "proposed_system": "Our smart agriculture system uses IoT sensors to continuously monitor soil moisture, temperature, and humidity. Data is transmitted wirelessly to a central hub and displayed on a user-friendly web dashboard. The system includes automated alerts and recommendations for optimal irrigation timing, helping farmers make data-driven decisions.",
+      "technology_used": [
+        "Arduino/ESP32",
+        "Soil Moisture Sensors",
+        "Temperature & Humidity Sensors",
+        "WiFi Module",
+        "HTML/CSS/JavaScript",
+        "Node.js",
+        "MongoDB",
+        "Bootstrap",
+        "Chart.js"
+      ],
+      "youtube_video": "https://www.youtube.com/embed/OC36NKeSG-U?si=PEeUGqpX9YAqbLOZ",
+      "features": [
+        "Real-time soil monitoring",
+        "Automated irrigation alerts",
+        "Historical data analysis",
+        "Mobile-responsive dashboard",
+        "Weather integration",
+        "Cost-effective solution"
+      ],
+      "price": "₹2,999",
+      "delivery_time": "3-5 days",
+      "includes": [
+        "Complete source code",
+        "Hardware components list",
+        "Setup documentation",
+        "Video tutorials",
+        "1-month support"
+      ]
+    }
+  }
+}
